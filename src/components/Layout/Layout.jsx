@@ -12,28 +12,13 @@ export const CurrencyToggle = () => {
   };
 
   return (
-    <button 
+    <button
       onClick={toggleCurrency}
-      style={{
-        position: 'fixed',
-        top: '15px',
-        right: '15px',
-        zIndex: 1000,
-        padding: '8px 12px',
-        borderRadius: '20px',
-        backgroundColor: 'var(--color-bg-card)',
-        border: '2px solid var(--color-primary)',
-        color: 'var(--color-text-main)',
-        fontWeight: 'bold',
-        display: 'flex',
-        alignItems: 'center',
-        gap: '5px',
-        cursor: 'pointer',
-        boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
-      }}
-      title="Cambiar moneda de visualización"
+      className="currency-toggle-pill"
+      title="Cambiar moneda de visualización (USD / Bs.)"
     >
-      Ver: {isBs ? 'Bs.' : '$'}
+      <span className="currency-dot" />
+      <span>Moneda: <strong>{isBs ? 'Bs.' : 'USD'}</strong></span>
     </button>
   );
 };
@@ -41,7 +26,16 @@ export const CurrencyToggle = () => {
 export const Sidebar = ({ activeTab, setActiveTab }) => {
   return (
     <aside className="sidebar">
-      <div className="sidebar-logo">Finanzas</div>
+      <div className="sidebar-brand">
+        <img src="/suma-isotipo.png" alt="SUMA+" className="sidebar-brand-logo" />
+        <div className="sidebar-brand-text">
+          <div className="sidebar-brand-title">
+            SUMA<span className="sidebar-brand-plus">+</span>
+          </div>
+          <div className="sidebar-brand-sub">Unión Contable Global</div>
+          <span className="sidebar-brand-pill">Control Financiero</span>
+        </div>
+      </div>
       <nav className="sidebar-nav">
         <button 
           className={`nav-item ${activeTab === 'dashboard' ? 'active' : ''}`}
@@ -58,21 +52,21 @@ export const Sidebar = ({ activeTab, setActiveTab }) => {
           <span>Historial</span>
         </button>
         
-        <div style={{margin: '10px 0', borderBottom: '1px solid #334155'}}></div>
+        <div className="sidebar-divider" />
         
         <button 
           className={`nav-item ${activeTab === 'cajas' ? 'active' : ''}`}
           onClick={() => setActiveTab('cajas')}
         >
-          <Wallet size={20} />
-          <span>Cajas / Cuentas</span>
+          <Wallet size={18} />
+          <span>Cajas y Cuentas</span>
         </button>
         
         <button 
           className={`nav-item ${activeTab === 'expenses' ? 'active' : ''}`}
           onClick={() => setActiveTab('expenses')}
         >
-          <CalendarClock size={20} />
+          <CalendarClock size={18} />
           <span>Gastos y Deudas</span>
         </button>
         
@@ -80,7 +74,7 @@ export const Sidebar = ({ activeTab, setActiveTab }) => {
           className={`nav-item ${activeTab === 'budgets' ? 'active' : ''}`}
           onClick={() => setActiveTab('budgets')}
         >
-          <PieChart size={20} />
+          <PieChart size={18} />
           <span>Presupuestos</span>
         </button>
 
@@ -88,11 +82,11 @@ export const Sidebar = ({ activeTab, setActiveTab }) => {
           className={`nav-item ${activeTab === 'savings' ? 'active' : ''}`}
           onClick={() => setActiveTab('savings')}
         >
-          <Landmark size={20} />
-          <span>Ahorros (Cajas Fuertes)</span>
+          <Landmark size={18} />
+          <span>Ahorros</span>
         </button>
         
-        <div style={{margin: '10px 0', borderBottom: '1px solid #334155'}}></div>
+        <div className="sidebar-divider" />
         
         <button 
           className={`nav-item ${activeTab === 'groceries' ? 'active' : ''}`}

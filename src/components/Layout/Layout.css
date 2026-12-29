@@ -1,50 +1,156 @@
-/* Layout.css */
+/* Layout.css — SUMA+ SaaS Minimalista */
+
+.currency-toggle-pill {
+  position: fixed;
+  top: 14px;
+  right: 18px;
+  z-index: 1000;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background-color: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  color: #0B2447;
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(11, 36, 71, 0.07);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.currency-toggle-pill:hover {
+  border-color: #19A7CE;
+  background-color: #F8FAFC;
+}
+
+.currency-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #19A7CE;
+}
 
 .sidebar {
   display: none;
-  width: 250px;
+  width: 244px;
   height: 100vh;
   position: fixed;
   left: 0;
   top: 0;
-  background-color: var(--color-primary);
-  color: white;
-  padding: 2rem 1rem;
+  background: linear-gradient(180deg, #081A35 0%, #0B2447 100%);
+  border-right: 1px solid rgba(25, 167, 206, 0.16);
+  color: #E2E8F0;
+  padding: 1rem 0.75rem;
 }
 
-.sidebar-logo {
-  font-size: 1.5rem;
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0.4rem 0.5rem 1rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sidebar-brand-logo {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 8px rgba(25, 167, 206, 0.35));
+}
+
+.sidebar-brand-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-brand-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.sidebar-brand-plus {
+  color: #19A7CE;
+}
+
+.sidebar-brand-sub {
+  font-size: 0.58rem;
   font-weight: 700;
-  margin-bottom: 2rem;
-  padding: 0 1rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #94A3B8;
+  margin-top: 3px;
+}
+
+.sidebar-brand-pill {
+  display: inline-block;
+  width: fit-content;
+  margin-top: 5px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7DD3FC;
+  background: rgba(25, 167, 206, 0.14);
+  border: 1px solid rgba(25, 167, 206, 0.3);
+}
+
+.sidebar-divider {
+  margin: 0.45rem 0.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .sidebar-nav {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  flex: 1;
+  gap: 0.2rem;
+  overflow-y: auto;
 }
 
 .nav-item {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  padding: 0.75rem 1rem;
+  gap: 0.75rem;
+  padding: 0.6rem 0.85rem;
   background: transparent;
   border: none;
-  color: rgba(255, 255, 255, 0.7);
-  font-size: 1rem;
+  border-left: 2px solid transparent;
+  color: #CBD5E1;
+  font-size: 0.86rem;
+  font-weight: 500;
   font-family: inherit;
   cursor: pointer;
-  border-radius: 8px;
-  transition: all 0.2s;
+  border-radius: 7px;
+  transition: background-color 0.15s ease, color 0.15s ease;
   width: 100%;
   text-align: left;
 }
 
-.nav-item:hover, .nav-item.active {
-  background-color: var(--color-primary-hover);
-  color: white;
+.nav-item:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+  color: #FFFFFF;
+}
+
+.nav-item.active {
+  background-color: rgba(25, 167, 206, 0.15);
+  border-left-color: #19A7CE;
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.nav-item.active svg {
+  color: #19A7CE;
 }
 
 .bottom-nav {
@@ -53,26 +159,30 @@
   bottom: 0;
   left: 0;
   width: 100%;
-  background-color: white;
-  box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+  background-color: #FFFFFF;
+  border-top: 1px solid #E2E8F0;
+  box-shadow: 0 -2px 8px rgba(11, 36, 71, 0.05);
   z-index: 10;
-  padding-bottom: env(safe-area-inset-bottom); /* Fix for iPhone notch/home bar */
+  padding-bottom: env(safe-area-inset-bottom);
 }
 
 .bottom-nav .nav-item {
   flex: 1;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 0.2rem;
   color: var(--color-text-secondary);
   border-radius: 0;
-  padding: 0.75rem 0;
-  font-size: 0.75rem;
+  border-left: none;
+  border-top: 2px solid transparent;
+  padding: 0.65rem 0;
+  font-size: 0.72rem;
   align-items: center;
   justify-content: center;
 }
 
 .bottom-nav .nav-item.active {
-  color: var(--color-primary);
+  color: var(--suma-primary);
+  border-top-color: #19A7CE;
   background: transparent;
 }
 
